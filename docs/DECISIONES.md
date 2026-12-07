@@ -10,6 +10,7 @@ Registro de decisiones del equipo. Cada una con fecha y motivo, para poder justi
 | 4 | 03/11/2026 | **Ficheros en disco, no en la BD** | Los `.litematic` se guardan en un volumen del servidor; la BD solo guarda la ruta, el nombre original y el tamaño. |
 | 5 | 03/11/2026 | **Admin no se crea en `schema.sql`** | El hash BCrypt que había era inventado. El admin se crea registrándose y cambiando su `rol` a mano. |
 | 6 | 03/11/2026 | **Secretos fuera del repo** | Contraseñas de BD y clave JWT en variables de entorno / `.env`. En el repo solo `*.example`. |
+| 7 | 07/12/2026 | **BD local en desarrollo y API pública solo para la versión compartida** | Cada miembro levanta su MariaDB con `database/docker-compose.yml` y `schema.sql`, sin depender del servidor ni de una VPN. Para las pruebas conjuntas y la defensa, la API se despliega en el servidor y se publica con Cloudflare Tunnel (HTTPS). La base de datos del servidor nunca se expone a internet. |
 
 ## Nota sobre el acta
 - El acta menciona "desde cualquier lugar de forma cómoda gracias al móvil". El MVP es **de escritorio**; el móvil queda como mejora futura.

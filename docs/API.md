@@ -2,7 +2,7 @@
 
 Este archivo manda. Backend lo implementa, desktop lo consume. Cualquier cambio → PR que modifique este archivo.
 
-- Base URL en desarrollo: `http://localhost:8080/api` · en el servidor: `http://100.79.155.84:8081/api`
+- Base URL en desarrollo: `http://localhost:8080/api` · en el servidor: URL pública por HTTPS (se añadirá aquí cuando la API esté desplegada)
 - JSON en **camelCase**. Fechas en ISO-8601 (`2026-11-03T09:54:00`).
 - Rutas protegidas: cabecera `Authorization: Bearer <token>`.
 
