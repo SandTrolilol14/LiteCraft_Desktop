@@ -9,7 +9,7 @@ TFG de 2º DAM · Sandro Sanvicente Sánchez · Jose Luis Mba Bechiro Mifumu · 
 ```
 ┌──────────────────────┐   HTTP/JSON + JWT   ┌──────────────────────┐   JDBC   ┌──────────────────┐
 │  desktop/  (Electron)│ ──────────────────▶ │ backend/ (Spring Boot│ ───────▶ │ MariaDB 11.4     │
-│  HTML + CSS + JS     │                     │ Java 21, REST API)   │          │ (fimosito :3307) │
+│  HTML + CSS + JS     │                     │ Java 21, REST API)   │          │ (Docker :3307)   │
 │  guarda en           │ ◀── archivo binario │ guarda los ficheros  │          └──────────────────┘
 │  .minecraft/schematics│                    │ en un volumen Docker │
 └──────────────────────┘                     └──────────────────────┘
@@ -35,7 +35,11 @@ TFG de 2º DAM · Sandro Sanvicente Sánchez · Jose Luis Mba Bechiro Mifumu · 
 
 ## Puesta en marcha rápida
 
-1. Uníos a la red Tailscale del servidor (pedídselo a Sandro) y comprobad que llegáis: `ping 100.79.155.84`.
-2. Base de datos → ver [`database/README.md`](database/README.md).
-3. Backend → ver `backend/README.md`.
-4. Desktop → ver `desktop/README.md`.
+Cada uno trabaja con **su propia base de datos en local** (Docker). No hace falta acceso al servidor.
+
+1. Instalad [Docker Desktop](https://www.docker.com/products/docker-desktop/) y arrancadlo.
+2. Base de datos local → ver [`database/README.md`](database/README.md) (3 comandos).
+3. Backend → ver `backend/README.md`. Apunta a `jdbc:mariadb://localhost:3307/litecraft_db`.
+4. Desktop → ver `desktop/README.md`. Usa el mock o el backend local en `http://localhost:8080/api`.
+
+La versión compartida (para pruebas conjuntas y la defensa) será la API desplegada en el servidor y publicada por HTTPS. La base de datos del servidor no se expone.

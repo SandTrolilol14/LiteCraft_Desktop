@@ -1,6 +1,7 @@
-# Pila de Dockge en fimosito: /opt/stacks/litecraft-db/compose.yaml
-# Las contraseñas van en el .env de la pila (copiar de .env.example). NO subir el .env al repo.
-# MariaDB solo lee estas variables la PRIMERA vez que arranca con ./data vacío.
+# Sirve igual para la BD local de cada uno (docker compose up -d en esta carpeta)
+# y para la pila de Dockge en fimosito (/opt/stacks/litecraft-db/compose.yaml).
+# Las contraseñas van en un .env junto a este archivo (copiar de .env.example). NO subir el .env al repo.
+# MariaDB solo lee estas variables y ejecuta schema.sql la PRIMERA vez que arranca con ./data vacío.
 services:
   mariadb-litecraft:
     image: mariadb:11.4
@@ -19,4 +20,4 @@ services:
       - "3307:3306"                      # el 3306 del host ya lo usa otro MariaDB
     volumes:
       - ./data:/var/lib/mysql
-      - ./init:/docker-entrypoint-initdb.d   # aquí va schema.sql (solo se ejecuta con ./data vacío)
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro   # solo se ejecuta con ./data vacío
